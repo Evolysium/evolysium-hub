@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evolysium ∃E | Offline HTML tools you pay for once</title>
+<meta name="description" content="Offline single-file HTML tools for quotes, change orders, construction snags, property handovers, hospitality closeouts and overdue invoices, plus AutoReview for Google and TripAdvisor reviews.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 28'%3E%3Crect width='44' height='28' fill='%23050507'/%3E%3Cpath d='M5 3h14M19 3v22M5 25h14M5 14h10M39 3H25M25 3v22M39 25H25M39 14H29' stroke='%23D9F93B' stroke-width='3' fill='none'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#050507;--ch:#0E0F13;--tx:#ECEDEF;--mut:#8A8E99;--acc:#D9F93B;--line:rgba(255,255,255,.07);--bad:#FF7A6B;--warn:#FFC36B;--mo:#9DB8FF;
+--sans:'Inter Tight',system-ui,-apple-system,'Segoe UI',sans-serif;--mono:'JetBrains Mono',ui-monospace,Menlo,monospace}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:var(--bg);color:var(--tx);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-3;background:radial-gradient(60% 50% at 18% calc(10% + var(--py,0%)),rgba(217,249,59,.07),transparent 70%),radial-gradient(50% 45% at 85% calc(70% - var(--py,0%)),rgba(120,140,255,.07),transparent 70%),linear-gradient(180deg,#050507,#0E0F13 60%,#050507)}
+body::after{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:80px 80px;mask-image:radial-gradient(ellipse 75% 65% at 50% 40%,#000 20%,transparent 80%);-webkit-mask-image:radial-gradient(ellipse 75% 65% at 50% 40%,#000 20%,transparent 80%)}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;mask-image:radial-gradient(ellipse 85% 80% at 50% 50%,#000 30%,transparent 100%);-webkit-mask-image:radial-gradient(ellipse 85% 80% at 50% 50%,#000 30%,transparent 100%)}
+#glow{position:fixed;left:0;top:0;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;background:radial-gradient(circle,rgba(217,249,59,.07),transparent 65%);pointer-events:none;z-index:-1}
+a{color:inherit;text-decoration:none}button{font-family:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+#prog{position:fixed;top:0;left:0;height:2px;width:calc(var(--pg,0)*100%);background:var(--acc);z-index:90;box-shadow:0 0 14px var(--acc)}
+/* dissolving mark */
+.mk{display:inline-flex;align-items:center;gap:10px;color:var(--tx);mix-blend-mode:screen;opacity:var(--o,1);filter:blur(var(--b,0px));-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 25%,#000 75%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 25%,#000 75%,transparent 100%);-webkit-mask-size:260% 100%;mask-size:260% 100%;-webkit-mask-position:var(--mp,50%) 0;mask-position:var(--mp,50%) 0;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;will-change:opacity,filter}
+.mk svg{height:26px;width:41px;color:var(--acc)}
+.mk b{font-weight:600;letter-spacing:-.02em}
+.mk.flash{animation:dis 1.5s ease-in-out}
+@keyframes dis{35%{opacity:.08;filter:blur(7px);transform:translateY(5px)}}
+.big{position:absolute;right:-4%;top:90px;width:min(560px,70vw);opacity:.16;pointer-events:none;z-index:-1}
+.mk.big svg{width:100%;height:auto;color:var(--acc)}
+/* nav */
+nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);width:min(1120px,calc(100% - 24px));z-index:70;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:9px 12px 9px 18px;background:rgba(14,15,19,.55);backdrop-filter:blur(18px) saturate(150%);-webkit-backdrop-filter:blur(18px) saturate(150%);border:1px solid var(--line);border-radius:999px}
+.links{display:flex;gap:22px;font-size:14px;color:var(--mut)}
+.links a:hover{color:var(--tx)}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;font:500 14px var(--sans);border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);color:var(--tx);cursor:pointer;transition:transform .2s,background .2s,border-color .2s}
+.pill:hover{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.25)}
+.pill:active{transform:scale(.96)}
+.pill.pri{background:var(--acc);color:#050507;border-color:var(--acc)}
+.pill.pri:hover{background:#E6FF5C}
+.pill.sm{padding:8px 14px;font-size:13px}
+/* rail + where */
+.rail{position:fixed;right:16px;top:50%;transform:translateY(-50%);z-index:60;display:grid;gap:16px}
+.rail button{display:flex;align-items:center;justify-content:flex-end;gap:10px;background:none;border:0;color:var(--mut);font:500 11px var(--mono);cursor:pointer;padding:2px}
+.rail span{opacity:0;transition:opacity .2s;white-space:nowrap}
+.rail button:hover span,.rail button[aria-current=true] span{opacity:1}
+.rail i{width:8px;height:8px;border:1px solid var(--mut);border-radius:50%;transition:all .3s}
+.rail button[aria-current=true]{color:var(--tx)}
+.rail button[aria-current=true] i{background:var(--acc);border-color:var(--acc);box-shadow:0 0 12px var(--acc);transform:scale(1.3)}
+#where{position:fixed;left:18px;bottom:16px;z-index:60;font:500 11px var(--mono);color:var(--mut);display:flex;gap:8px;align-items:center;background:rgba(5,5,7,.6);padding:7px 12px;border-radius:999px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+#where::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--acc);box-shadow:0 0 8px var(--acc)}
+/* type */
+h1{font-size:clamp(2.5rem,6vw,5.2rem);line-height:.98;letter-spacing:-.045em;font-weight:600;max-width:12ch}
+h2{font-size:clamp(1.9rem,4vw,3rem);letter-spacing:-.035em;line-height:1.05;font-weight:600;max-width:20ch}
+.lead{color:var(--mut);max-width:58ch;margin-top:16px}
+.tag{font:500 11.5px var(--mono);color:var(--acc)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+section{position:relative;padding:110px 0}
+.hero{padding:150px 0 100px}
+.hero .grid{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center}
+.sub{margin:24px 0 18px;color:var(--mut);font-size:1.1rem;max-width:52ch}
+.fine{color:var(--mut);font-size:.92rem;max-width:52ch;margin-bottom:30px}
+.pts{list-style:none;padding:0;display:grid;gap:10px;margin-top:22px;max-width:52ch}
+.pts li{display:flex;gap:12px;color:#c4c7cf;font-size:.97rem}
+.pts li::before{content:"";flex:none;width:7px;height:7px;margin-top:9px;background:var(--acc);transform:rotate(45deg)}
+/* glass */
+.glass{position:relative;border-radius:22px;padding:26px;background:linear-gradient(160deg,rgba(255,255,255,.055),rgba(255,255,255,.012) 55%,transparent);border:1px solid rgba(255,255,255,.05);box-shadow:inset 0 1px 0 rgba(255,255,255,.07);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);overflow:hidden;transition:transform .25s ease-out,border-color .3s;will-change:transform}
+.glass::before{content:"";position:absolute;inset:0;background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),rgba(217,249,59,.12),transparent 60%);opacity:0;transition:opacity .3s;pointer-events:none}
+.glass:hover::before{opacity:1}
+.glass:hover{border-color:rgba(217,249,59,.2)}
+.glass>*{position:relative}
+.glass h3{font-size:1.2rem;letter-spacing:-.02em;margin:6px 0 8px;font-weight:600}
+.glass p{color:var(--mut);font-size:.96rem}
+/* simulator */
+.fld{margin-top:18px}
+.fld label{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);margin-bottom:8px}
+.fld b{font:500 13px var(--mono);color:var(--tx)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--acc) var(--p,0%),rgba(255,255,255,.1) var(--p,0%));outline-offset:8px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:var(--tx);border:3px solid #050507;box-shadow:0 0 0 1px rgba(255,255,255,.3),0 0 16px rgba(217,249,59,.6);cursor:grab}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--tx);border:3px solid #050507;cursor:grab}
+.res{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0 14px}
+.res div{padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.03)}
+.res small{display:block;font-size:12px;color:var(--mut)}
+.res strong{font:500 1.45rem var(--mono);letter-spacing:-.03em;transition:color .3s}
+.bar{height:6px;border-radius:6px;background:rgba(255,255,255,.07);overflow:hidden}
+.bar i{display:block;height:100%;width:40%;border-radius:6px;background:var(--acc);transition:width .25s,background .3s}
+.note{font-size:12.5px;color:var(--mut);margin-top:10px}
+/* reel */
+.stage{position:relative;margin-top:36px}
+.screen{position:relative;aspect-ratio:16/9;width:100%;-webkit-mask-image:radial-gradient(ellipse 74% 74% at 50% 50%,#000 40%,transparent 100%);mask-image:radial-gradient(ellipse 74% 74% at 50% 50%,#000 40%,transparent 100%)}
+.screen canvas{width:100%;height:100%;display:block}
+.rtag{position:absolute;left:7%;top:9%;font:500 11.5px var(--mono);color:var(--acc)}
+.rcap{position:absolute;left:7%;bottom:10%;max-width:min(430px,62%);font-size:clamp(.95rem,1.7vw,1.15rem);line-height:1.45;letter-spacing:-.01em;text-shadow:0 2px 18px #050507,0 0 4px #050507}
+.rcap.in{animation:pop .55s ease-out both}
+.ctrls{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px}
+.ctrls input[type=range]{flex:1;min-width:150px}
+.chap{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.chap button,.tabs button,.filters button,.topics button{font:500 13px var(--sans);color:var(--mut);background:transparent;border:1px solid var(--line);padding:8px 14px;border-radius:999px;cursor:pointer;transition:all .2s}
+.chap button:hover,.tabs button:hover,.filters button:hover{color:var(--tx)}
+.chap button[aria-pressed=true],.tabs button[aria-pressed=true],.topics button[aria-pressed=true]{color:#050507;background:var(--acc);border-color:var(--acc)}
+.filters button[aria-pressed=true]{background:var(--tx);color:#050507;border-color:var(--tx)}
+/* wings */
+.wing .in{display:grid;grid-template-columns:1fr 1.05fr;gap:56px;align-items:center}
+.wing.rev .copy{order:2}
+.plate{position:relative;aspect-ratio:4/3.2;width:100%;transform:translateY(calc((1 - var(--s,0))*-34px));filter:blur(calc((1 - var(--s,0))*7px));opacity:calc(.25 + var(--s,0)*.75);-webkit-mask-image:radial-gradient(ellipse 68% 68% at 50% 50%,#000 38%,transparent 100%);mask-image:radial-gradient(ellipse 68% 68% at 50% 50%,#000 38%,transparent 100%)}
+.plate canvas{width:100%;height:100%;display:block}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:26px 0 12px}
+.cap{color:var(--mut);min-height:3.2em;max-width:46ch}
+.tools{display:grid;gap:12px;margin-top:22px}
+.tool{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:18px 20px}
+.tool h3{margin:2px 0 2px;font-size:1.05rem}
+.price{font:500 12.5px var(--mono);padding:5px 11px;border-radius:999px;border:1px solid var(--line);white-space:nowrap}
+.price.free{color:#7DF0C8;border-color:rgba(125,240,200,.35)}
+.price.promo{color:var(--warn);border-color:rgba(255,195,107,.35)}
+.price.mo{color:var(--mo);border-color:rgba(157,184,255,.4)}
+/* why */
+.why{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:40px}
+/* catalog */
+.stores{display:flex;gap:10px;flex-wrap:wrap;margin:26px 0 8px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0}
+.cat{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:14px}
+.prod{display:flex;flex-direction:column;gap:16px;animation:pop .4s ease-out both}
+@keyframes pop{from{opacity:0;transform:translateY(-14px)}}
+.prod .top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.prod p{flex:1}
+/* contact */
+.ci{display:grid;gap:12px;margin-top:26px;max-width:540px}
+.it{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px;border-radius:14px;background:rgba(255,255,255,.035)}
+.it a{font:500 14px var(--mono);word-break:break-all}
+.it a:hover{color:var(--acc)}
+.ig{display:flex;gap:8px;flex-wrap:wrap;margin-top:26px}
+/* drawers */
+dialog{background:#0B0C10;color:var(--tx);border:1px solid rgba(217,249,59,.18);padding:0}
+dialog::backdrop{background:rgba(0,0,0,.7);backdrop-filter:blur(6px)}
+dialog.drawer{margin:0 0 0 auto;height:100%;max-height:100%;width:min(460px,100%);border-radius:22px 0 0 22px}
+dialog[open]{animation:slide .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes slide{from{opacity:0;transform:translateX(40px)}}
+.dl{padding:28px}
+.dl h3{font-size:1.5rem;letter-spacing:-.03em;margin:6px 0 10px}
+.dl p{color:var(--mut)}
+.x{position:absolute;top:14px;right:14px;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--tx);cursor:pointer}
+.x:hover{background:rgba(255,255,255,.1)}
+.topics{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+.fi{width:100%;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:var(--tx);font:400 15px var(--sans);margin-bottom:12px}
+.fi::placeholder{color:#5d616d}
+textarea.fi{min-height:130px;resize:vertical}
+details{border-bottom:1px solid var(--line);padding:14px 0}
+summary{cursor:pointer;display:flex;justify-content:space-between;gap:10px;font-weight:500;list-style:none}
+summary::-webkit-details-marker{display:none}
+details p{margin:10px 0 12px;font-size:.95rem}
+/* footer */
+footer{padding:70px 0 28px;background:linear-gradient(180deg,transparent,rgba(14,15,19,.9))}
+.fg{display:grid;grid-template-columns:1.3fr 1fr 1fr 1.1fr 1.3fr;gap:30px}
+footer h4{font:500 12px var(--mono);color:var(--acc);margin-bottom:16px}
+footer ul{list-style:none;padding:0;display:grid;gap:10px;font-size:14px}
+footer li a,footer li button{color:#c8cad2;background:none;border:0;font:inherit;cursor:pointer;padding:0;text-align:left}
+footer li a:hover,footer li button:hover{color:var(--tx);text-decoration:underline;text-underline-offset:3px}
+.fb{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:48px;padding-top:22px;border-top:1px solid var(--line);font-size:13px;color:var(--mut)}
+.toast{position:fixed;bottom:26px;left:50%;transform:translate(-50%,30px);opacity:0;background:var(--tx);color:#050507;padding:11px 20px;border-radius:999px;font:500 14px var(--sans);z-index:200;transition:all .3s;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:1100px){.rail{display:none}}
+@media(max-width:900px){
+ .links{display:none}.hero .grid,.wing .in,.why{grid-template-columns:1fr;gap:30px}.wing.rev .copy{order:0}
+ .fg{grid-template-columns:1fr 1fr}.hero{padding-top:120px}section{padding:76px 0}#where{display:none}.big{opacity:.1}
+ .rcap{max-width:78%;bottom:6%}
+}
+@media(max-width:520px){.fg{grid-template-columns:1fr}.cat{grid-template-columns:1fr}.glass{padding:20px}.rcap{font-size:.9rem}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="em" viewBox="0 0 44 28"><path d="M5 3h14M19 3v22M5 25h14M5 14h10M39 3H25M25 3v22M39 25H25M39 14H29" stroke="currentColor" stroke-width="3" stroke-linecap="square" fill="none"/><circle cx="22" cy="14" r="1.6" fill="#ECEDEF"/></symbol></svg>
+<canvas id="bg" aria-hidden="true"></canvas><div id="glow" aria-hidden="true"></div><div id="prog"></div>
+
+<nav aria-label="Main">
+  <a href="#entry" aria-label="Evolysium ∃E, back to entry"><span class="mk"><svg aria-hidden="true" viewBox="0 0 44 28"><use href="#em"/></svg><b>Evolysium</b></span></a>
+  <div class="links"><a href="#reel">Walk-in</a><a href="#wing-a">Construction</a><a href="#wing-b">Hospitality</a><a href="#wing-c">Tools</a><a href="#catalog">Catalog</a></div>
+  <button class="pill pri" data-contact>Direct line</button>
+</nav>
+<div class="rail" id="rail" aria-label="Room navigator"></div>
+<div id="where" role="status">ENTRY</div>
+
+<main>
+<section class="hero" id="entry" data-scene="0" data-label="ENTRY // THRESHOLD">
+  <div class="big mk" aria-hidden="true"><svg viewBox="0 0 44 28"><use href="#em"/></svg></div>
+  <div class="wrap grid">
+    <div>
+      <p class="tag" style="margin-bottom:22px">OFFLINE-FIRST HTML TOOLS • PAY ONCE, OWN FOREVER</p>
+      <h1>Business tools you pay for once.</h1>
+      <p class="sub">Quotes that keep their margin. Change orders that get billed. Snag lists that actually close. Shift counts that match the till. Evolysium makes small, sharp tools for people who run real jobs, and sells them as single HTML files you own. Open one in your browser, work offline, keep your records on your own device.</p>
+      <p class="fine">The tools are pay-once. AutoReview, our review workflow for Google and TripAdvisor, is the one monthly service at €29/mo.</p>
+      <div class="row"><a class="pill pri" href="#reel">Take the walk-in</a><button class="pill" data-spec="">See every tool and price</button></div>
+    </div>
+    <div class="glass" id="simcard">
+      <span class="tag">MARGIN LEAK MINI-SIMULATOR</span>
+      <h3>How much does "just one more thing" cost you?</h3>
+      <div class="fld"><label for="q">Quote amount <b id="qv"></b></label><input type="range" id="q" min="500" max="50000" step="250" value="5000"></div>
+      <div class="fld"><label for="x">Extra unbilled hours <b id="xv"></b></label><input type="range" id="x" min="0" max="100" step="1" value="25"></div>
+      <div class="res"><div><small>Net margin</small><strong id="m"></strong></div><div><small>Profit left</small><strong id="p"></strong></div></div>
+      <div class="bar" role="img" aria-label="Margin remaining"><i id="mb"></i></div>
+      <p class="note" id="leak"></p>
+      <p class="note">Illustration only: assumes a 40% planned margin, with extra hours costing the same as planned ones.</p>
+      <div class="row" style="margin-top:16px"><a class="pill pri sm" href="https://onetimeops.gumroad.com/l/axagxy" target="_blank" rel="noopener">Get the free tool</a><a class="pill sm" href="https://payhip.com/OneTimeOps" target="_blank" rel="noopener">OneTimeOps on Payhip</a></div>
+    </div>
+  </div>
+</section>
+
+<section id="reel" data-scene="-1" data-label="WALK-IN REEL"><div class="wrap">
+  <p class="tag">THE WALK-IN</p>
+  <h2>Walk in before you buy.</h2>
+  <p class="lead">Three short walk-ins show where each tool sits in a working day: the building site, the dining room, and the browser tab. Play it, pause it, or step through at your own pace.</p>
+  <div class="stage">
+    <div class="screen"><canvas id="reelcv" aria-label="Animated walk-in sequence"></canvas></div>
+    <span class="rtag" id="reeltag"></span>
+    <p class="rcap" id="reelcap" aria-live="polite"></p>
+  </div>
+  <div class="ctrls">
+    <button class="pill sm" id="rprev" aria-label="Previous step">⏮ Prev</button>
+    <button class="pill pri sm" id="rplay" aria-label="Play or pause">❚❚ Pause</button>
+    <button class="pill sm" id="rnext" aria-label="Next step">Next ⏭</button>
+    <input type="range" id="rscrub" min="0" max="12" step="1" value="0" aria-label="Walk-in step">
+  </div>
+  <div class="chap" role="group" aria-label="Walk-in chapters"></div>
+</div></section>
+
+<section class="wing" id="wing-a" data-scene="1" data-label="WING A // WALK-IN REAL ESTATE & CONSTRUCTION"><div class="wrap in">
+  <div class="copy" data-wing="0">
+    <p class="tag">WING A</p><h2>Walk-in Real Estate &amp; Construction</h2>
+    <p class="lead">Every building site leaks money in small ways: a defect nobody wrote down, a handover where each side remembers the keys differently, a final invoice that goes quiet after the last walk-through. These tools run from one file on a laptop or phone, so the site office needs no signal and no subscription.</p>
+    <ul class="pts"><li>Log each snag with where it is and who owns it, then close it when the work is done.</li><li>Record meter readings and sign-offs at handover so both sides leave with the same record.</li><li>Keep it all on your own device, even in a basement with no reception.</li></ul>
+    <div class="tabs" role="group" aria-label="Wing A stages"></div><p class="cap" aria-live="polite"></p>
+    <div class="tools"></div>
+  </div>
+  <div class="plate" data-k="1"><canvas></canvas></div>
+</div></section>
+
+<section class="wing rev" id="wing-b" data-scene="2" data-label="WING B // WALK-IN HOSPITALITY"><div class="wrap in">
+  <div class="copy" data-wing="1">
+    <p class="tag">WING B</p><h2>Walk-in Hospitality</h2>
+    <p class="lead">The last guest leaves, then the real work starts: count the till, reconcile the shift, split the tips so nobody argues. These tools make closing the same every night, on a tablet at the bar or a laptop in the back office. And while the room is still full of happy guests, AutoReview turns completed visits into steady Google and TripAdvisor reviews, so nobody has to chase them by hand.</p>
+    <ul class="pts"><li>Close every shift against the same routine.</li><li>Split cash and tips with a clear, repeatable method your team can see.</li><li>Ask for reviews through a workflow, not through whoever remembers on the night.</li></ul>
+    <div class="tabs" role="group" aria-label="Wing B stages"></div><p class="cap" aria-live="polite"></p>
+    <div class="tools"></div>
+  </div>
+  <div class="plate" data-k="2"><canvas></canvas></div>
+</div></section>
+
+<section class="wing" id="wing-c" data-scene="3" data-label="WING C // WALK-IN TOOLS & STOREFRONTS"><div class="wrap in">
+  <div class="copy" data-wing="2">
+    <p class="tag">WING C</p><h2>Walk-in Tools &amp; Storefronts</h2>
+    <p class="lead">Every tool is a single HTML file. It opens in any modern browser on a desktop, tablet or phone, and keeps working with the internet off. OneTimeOps covers quotes and scope. CloseOutLedger covers getting paid and closing out. Buy from the storefront you prefer.</p>
+    <ul class="pts"><li>Test the quote first with the free Margin Leak &amp; Quick Ad Maker.</li><li>Price every extra request with the Scope &amp; Change Builder, €29 one-time.</li><li>Chase what you are owed with the Overdue Invoice Follow-Up Tracker, €9.99 promo, €19 standard.</li><li>Take all five CloseOutLedger tools together for €49.</li></ul>
+    <div class="tabs" role="group" aria-label="Wing C stages"></div><p class="cap" aria-live="polite"></p>
+    <div class="tools"></div>
+    <div class="stores"><a class="pill pri sm" href="https://payhip.com/OneTimeOps" target="_blank" rel="noopener">payhip.com/OneTimeOps</a><a class="pill sm" href="https://onetimeops.gumroad.com" target="_blank" rel="noopener">onetimeops.gumroad.com</a><a class="pill sm" href="https://payhip.com/CloseOutLedger" target="_blank" rel="noopener">payhip.com/CloseOutLedger</a></div>
+  </div>
+  <div class="plate" data-k="3"><canvas></canvas></div>
+</div></section>
+
+<section id="why" data-scene="-1" data-label="WHY PAY ONCE"><div class="wrap">
+  <h2>Why one price, one file.</h2>
+  <p class="lead">A quote check or a handover sheet should not bill you every month. We build tools you can finish a job with, then step out of the way.</p>
+  <div class="why">
+    <article class="glass tilt"><h3>Pay once</h3><p>Each tool has a single price. You download the file and it is yours. There are no seats to count and no renewal date to forget.</p></article>
+    <article class="glass tilt"><h3>Works with the signal off</h3><p>Site basements, cellars and back offices have poor reception. These files run offline, so the job does not wait for a connection.</p></article>
+    <article class="glass tilt"><h3>Your records stay yours</h3><p>Invoices, snags and cash counts stay on your own device instead of on someone else's server. The one monthly service is AutoReview, at €29/mo, because it is an ongoing workflow rather than a file.</p></article>
+  </div>
+</div></section>
+
+<section id="catalog" data-scene="-1" data-label="CATALOG // ALL TOOLS"><div class="wrap">
+  <h2>The full catalog.</h2><p class="lead">Eight items across two storefronts and one monthly service. Every price below is the price you pay.</p>
+  <div class="stores">
+    <a class="pill pri" href="https://payhip.com/OneTimeOps" target="_blank" rel="noopener">payhip.com/OneTimeOps</a>
+    <a class="pill" href="https://onetimeops.gumroad.com" target="_blank" rel="noopener">onetimeops.gumroad.com</a>
+    <a class="pill" href="https://payhip.com/CloseOutLedger" target="_blank" rel="noopener">payhip.com/CloseOutLedger</a>
+  </div>
+  <div class="filters" role="group" aria-label="Filter products"><button aria-pressed="true" data-f="All">All</button><button aria-pressed="false" data-f="OneTimeOps">OneTimeOps</button><button aria-pressed="false" data-f="CloseOutLedger">CloseOutLedger</button><button aria-pressed="false" data-f="AutoReview">AutoReview</button><button aria-pressed="false" data-f="Free">Free</button></div>
+  <div class="cat" id="cat" aria-live="polite"></div>
+</div></section>
+
+<section id="contact" data-scene="-1" data-label="DIRECT LINE"><div class="wrap">
+  <h2>Direct line.</h2><p class="lead">Not sure which tool fits your job? Tell us what you do by hand today and we will point you to the right one. If nothing on the shelf fits, ask about a custom single-file tool. Based in Croatia (EU).</p>
+  <div class="ci">
+    <div class="it"><a href="mailto:office.evolysium@gmail.com">office.evolysium@gmail.com</a><button class="pill sm" data-copy="office.evolysium@gmail.com" data-l="Email">Copy</button></div>
+    <div class="it"><a href="tel:+385915161060">+385 91/516-1060</a><button class="pill sm" data-copy="+385 91/516-1060" data-l="Phone number">Copy</button></div>
+    <div><button class="pill pri" data-contact>Write a message</button></div>
+  </div>
+  <div class="ig" id="ig1"></div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <div class="fg">
+    <div><a href="#entry" aria-label="Evolysium ∃E, back to entry"><span class="mk" style="font-size:1.2rem"><svg aria-hidden="true" viewBox="0 0 44 28"><use href="#em"/></svg><b>Evolysium</b></span></a>
+      <p style="color:var(--mut);font-size:14px;margin-top:14px;max-width:30ch">Offline business tools for sites, shifts and quotes. Buy once, keep the file.</p></div>
+    <div><h4>Walkthrough Rooms</h4><ul><li><a href="#entry">Entry</a></li><li><a href="#reel">Walk-in Reel</a></li><li><a href="#wing-a">Real Estate &amp; Construction</a></li><li><a href="#wing-b">Hospitality</a></li><li><a href="#wing-c">Tools &amp; Storefronts</a></li><li><a href="#catalog">Catalog</a></li></ul></div>
+    <div><h4>Storefronts</h4><ul><li><a href="https://payhip.com/OneTimeOps" target="_blank" rel="noopener">payhip.com/OneTimeOps</a></li><li><a href="https://onetimeops.gumroad.com" target="_blank" rel="noopener">onetimeops.gumroad.com</a></li><li><a href="https://payhip.com/CloseOutLedger" target="_blank" rel="noopener">payhip.com/CloseOutLedger</a></li></ul></div>
+    <div><h4>Instagram Channels</h4><ul id="ig2"></ul></div>
+    <div><h4>Direct Line &amp; Actions</h4><ul><li><a href="mailto:office.evolysium@gmail.com">office.evolysium@gmail.com</a></li><li><a href="tel:+385915161060">+385 91/516-1060</a></li><li>Croatia (EU)</li><li><button data-contact>Open contact drawer</button></li><li><button data-spec="">Open tool spec drawer</button></li></ul></div>
+  </div>
+  <div class="fb"><span>© 2026 Evolysium. All rights reserved.</span><button class="pill sm" id="topbtn">Back to top ↑</button></div>
+</div></footer>
+
+<dialog id="contact-d" class="drawer" aria-label="Direct contact"><button class="x" aria-label="Close" data-close>✕</button>
+  <div class="dl"><span class="tag">DIRECT LINE</span><h3>Write to Evolysium</h3><p>Pick a topic and open a pre-filled email, or copy the message and send it from anywhere.</p>
+    <div class="topics" role="group" aria-label="Topic"><button aria-pressed="true">OneTimeOps</button><button aria-pressed="false">CloseOutLedger</button><button aria-pressed="false">AutoReview</button><button aria-pressed="false">Custom Tool Inquiry</button></div>
+    <input class="fi" id="nm" placeholder="Your name" aria-label="Your name" autocomplete="name">
+    <textarea class="fi" id="ms" placeholder="What do you need?" aria-label="Message"></textarea>
+    <div class="row"><button class="pill pri" id="send">Open in email</button><button class="pill" id="cpm">Copy message</button></div>
+    <div class="ci" style="margin-top:24px">
+      <div class="it"><a href="mailto:office.evolysium@gmail.com">office.evolysium@gmail.com</a><button class="pill sm" data-copy="office.evolysium@gmail.com" data-l="Email">Copy</button></div>
+      <div class="it"><a href="tel:+385915161060">+385 91/516-1060</a><button class="pill sm" data-copy="+385 91/516-1060" data-l="Phone number">Copy</button></div>
+    </div></div>
+</dialog>
+<dialog id="spec-d" class="drawer" aria-label="Tool specs"><button class="x" aria-label="Close" data-close>✕</button>
+  <div class="dl"><span class="tag">TOOL SPECS</span><h3>What each one does</h3><p>Tools are single HTML files that run offline in your browser, pay once. AutoReview is the monthly service.</p><div id="speclist" style="margin-top:18px"></div></div>
+</dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+'use strict';
+var $=function(s){return document.querySelector(s)},$$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+var reduceMotion=matchMedia('(prefers-reduced-motion:reduce)').matches;
+var eur=function(n){return '€'+Math.round(n).toLocaleString('en-US')};
+var URL_OT='https://payhip.com/OneTimeOps',URL_GR='https://onetimeops.gumroad.com',URL_CL='https://payhip.com/CloseOutLedger',URL_IGA='https://www.instagram.com/autoreview.ai/';
+var FMT='Format: one HTML file. Runs offline in any modern browser. Pay once, no subscription.';
+var PRODUCTS=[
+{n:'AutoReview',s:'AutoReview',pr:'€29/mo',c:'mo',w:1,ask:true,d:'Automated review workflow for Google and TripAdvisor that turns completed guest and customer visits into consistent reviews, without manual chasing.',L:'Most good visits never turn into reviews, because nobody has time to ask every guest. AutoReview runs that follow-up for you on Google and TripAdvisor, so reviews arrive steadily instead of whenever someone remembers. It is a monthly service, €29/mo.',who:'Hotels, restaurants and service businesses that want a steady flow of Google and TripAdvisor reviews.',fmt:'Format: monthly service, €29/mo. Not a single-file tool.',l:[['See @autoreview.ai on Instagram',URL_IGA]]},
+{n:'Margin Leak & Quick Ad Maker',s:'OneTimeOps',pr:'€0 · Free',c:'free',w:2,d:'Spot quote margin leaks before sending proposals and prepare fast ad creatives locally.',L:'Run a quote through it before it leaves your outbox and see where extra hours quietly eat the margin. Then use the Quick Ad Maker to prepare ad creatives on your own machine. It is free, so there is no reason not to try it first.',who:'Freelancers, agencies and contractors who price their own jobs.',fmt:FMT,l:[['Get it free on Gumroad','https://onetimeops.gumroad.com/l/axagxy'],['Also on Payhip',URL_OT]]},
+{n:'Scope & Change Builder',s:'OneTimeOps',pr:'€29 one-time',w:2,d:'Turn extra client scope requests into structured, billable change orders instead of absorbing unpaid work.',L:'When a client asks for one more thing, write it down, put a price on it and get it agreed before anyone starts. You stop absorbing extra work as a favour and start billing it as a change order.',who:'Anyone whose clients keep adding to the brief.',fmt:FMT,l:[['Buy on Payhip',URL_OT],['Buy on Gumroad',URL_GR]]},
+{n:'Overdue Invoice Follow-Up Tracker',s:'CloseOutLedger',pr:'€9.99 promo · €19',c:'promo',w:2,d:'Track unpaid invoices, buyers and suppliers in one offline file.',L:'Keep every open invoice, and who owes it, in one file instead of scattered across inboxes. You see what is overdue and who needs a nudge. Promo price €9.99, standard price €19.',who:'Owners and project leads who chase payments.',fmt:FMT,l:[['Buy on Payhip',URL_CL]]},
+{n:'Construction Snags Tracker',s:'CloseOutLedger',pr:'€19 one-time',w:0,d:'Log, assign and close out site snags cleanly without cloud lock-in.',L:'Write each defect down where you find it, give it an owner and close it when it is fixed. The list lives in a file on your own device, so it works on site and no vendor holds it.',who:'Site managers and contractors.',fmt:FMT,l:[['Buy on Payhip',URL_CL]]},
+{n:'Real Estate Handover Ledger',s:'CloseOutLedger',pr:'€19 one-time',w:0,d:'Standardize unit and property handovers, meter readings and sign-offs.',L:'Use the same checklist for every unit: meter readings, condition, sign-off. Both sides leave the handover with the same record instead of two different memories.',who:'Developers, agents and property managers handing over units.',fmt:FMT,l:[['Buy on Payhip',URL_CL]]},
+{n:'Hospitality & Cash Split Tools',s:'CloseOutLedger',pr:'€19 one-time',w:1,d:'Fast shift closeouts and fair tip and cash splits at the end of service.',L:'Close the shift the same way every night and split the cash and tips with a method everyone can see. Fewer arguments at the end of service, and a count that matches the till.',who:'Bar, restaurant and hotel teams closing a shift.',fmt:FMT,l:[['Buy on Payhip',URL_CL]]},
+{n:'CloseOutLedger 5-Tool Complete Bundle',s:'CloseOutLedger',pr:'€49 one-time',w:2,d:'All five offline HTML ledgers bundled together.',L:'The whole closeout kit in one purchase: all five CloseOutLedger tools as offline HTML files. Take it if you run jobs that end with invoices, handovers and cash to reconcile.',who:'Operators who want the full closeout kit.',fmt:FMT,l:[['Buy the bundle on Payhip',URL_CL]]}];
+var IG_HANDLES=['onetime_ads','onetimeops','closeoutledger','scope_changebuilder','autoreview.ai','evolysium'];
+var WING_TABS=[
+ [['Site inspection','Walk the building floor by floor and note what you find.'],['Snag tracking','Pin each defect to a floor and keep it open until it is fixed.'],['Handover sign-off','Go room by room with the buyer and record the sign-off.']],
+ [['Service floor','The room is open and the shift is running.'],['Shift closeout','Count the shift down and close the day on a record that matches.'],['Cash & tip split','Share the cash and tips out the same way every shift.'],['Guest reviews','Completed visits turn into reviews on Google and TripAdvisor.']],
+ [['Desktop','Open the file in a desktop browser and work as usual.'],['Tablet','The same file opens on a tablet, on site or at the counter.'],['Phone','And on a phone. No app store, no account, no sign-in.']]];
+var REEL_FRAMES=[
+ {k:1,m:0,z:1,x:0,y:0,ch:0,tag:'WALK-IN // SITE GATE',cap:'Start at the gate. The whole building is in view, and so is everything that can go unrecorded.'},
+ {k:1,m:0,z:1.9,x:0,y:.2,ch:0,tag:'WALK-IN // GROUND FLOORS',cap:'Step inside and go floor by floor. Every defect gets written down where you find it.'},
+ {k:1,m:1,z:2,x:.04,y:-.05,ch:0,tag:'WALK-IN // SNAG CHECK',cap:'Pin each snag to its place, give it an owner, and keep it open until the work is done.'},
+ {k:1,m:2,z:1.25,x:0,y:.02,ch:0,tag:'WALK-IN // HANDOVER',cap:'Room by room, readings and sign-offs recorded. Both sides leave with the same paper.'},
+ {k:2,m:0,z:1,x:0,y:0,ch:1,tag:'WALK-IN // DOORS OPEN',cap:'The dining room is open and the shift is running.'},
+ {k:2,m:0,z:1.9,x:-.3,y:.18,ch:1,tag:'WALK-IN // SERVICE',cap:'Table by table, the evening runs. Nothing to track yet. That comes at closing.'},
+ {k:2,m:1,z:1.45,x:0,y:.05,ch:1,tag:'WALK-IN // SHIFT CLOSEOUT',cap:'Doors locked. Count the shift down against the same routine every night.'},
+ {k:2,m:2,z:1.6,x:.1,y:-.02,ch:1,tag:'WALK-IN // CASH & TIPS',cap:'Cash and tips shared out by a method everyone can see.'},
+ {k:3,m:0,z:1.1,x:-.12,y:0,ch:2,tag:'WALK-IN // DESKTOP',cap:'One HTML file, opened in a browser. No install, no login, no connection needed.'},
+ {k:3,m:1,z:1.8,x:.2,y:.1,ch:2,tag:'WALK-IN // TABLET',cap:'The same file on a tablet, on site or at the counter.'},
+ {k:3,m:2,z:2.3,x:.34,y:.18,ch:2,tag:'WALK-IN // PHONE',cap:'And on a phone. It is just a file you own.'},
+ {k:4,m:0,z:1,x:0,y:0,ch:2,tag:'WALK-IN // REVIEWS: GOOGLE',cap:'AutoReview turns completed visits into Google reviews, so nobody chases guests by hand.'},
+ {k:4,m:1,z:1.15,x:0,y:.03,ch:2,tag:'WALK-IN // REVIEWS: TRIPADVISOR',cap:'The same workflow runs for TripAdvisor. €29/mo.'}];
+var REEL_CHAPTERS=['Real Estate & Construction','Hospitality','Tools & Storefronts'];
+
+/* toast, copy, social */
+var toastEl=$('#toast'),toastTimer=0;
+function sayToast(t){toastEl.textContent=t;toastEl.classList.add('on');clearTimeout(toastTimer);toastTimer=setTimeout(function(){toastEl.classList.remove('on')},2000)}
+function copyText(t,label){
+  var done=function(){sayToast(label+' copied')};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){legacyCopy(t);done()})}else{legacyCopy(t);done()}
+}
+function legacyCopy(t){var a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(err){}a.remove()}
+$('#ig1').innerHTML=IG_HANDLES.map(function(h){return '<a class="pill sm" href="https://www.instagram.com/'+h+'/" target="_blank" rel="noopener">@'+h+'</a>'}).join('');
+$('#ig2').innerHTML=IG_HANDLES.map(function(h){return '<li><a href="https://www.instagram.com/'+h+'/" target="_blank" rel="noopener">@'+h+'</a></li>'}).join('');
+
+/* drawers */
+var contactDlg=$('#contact-d'),specDlg=$('#spec-d');
+[contactDlg,specDlg].forEach(function(d){d.addEventListener('click',function(e){if(e.target===d||e.target.closest('[data-close]'))d.close()})});
+$('#speclist').innerHTML=PRODUCTS.map(function(p,i){
+  return '<details id="sp'+i+'"><summary><span>'+p.n+'</span><span class="price'+(p.c?' '+p.c:'')+'">'+p.pr+'</span></summary><p>'+p.L+'</p><p><b style="color:var(--tx);font-weight:500">Built for:</b> '+p.who+'</p><p style="font-size:13px">'+p.fmt+'</p><div class="row">'+(p.ask?'<button class="pill sm pri" data-contact data-topic="AutoReview">Ask about AutoReview</button>':'')+p.l.map(function(k,j){return '<a class="pill sm'+(j||p.ask?'':' pri')+'" href="'+k[1]+'" target="_blank" rel="noopener">'+k[0]+'</a>'}).join('')+'</div></details>';
+}).join('');
+var topicChoice='OneTimeOps';
+function setTopic(name){topicChoice=name;$$('.topics button').forEach(function(b){b.setAttribute('aria-pressed',b.textContent===name)})}
+$$('.topics button').forEach(function(b){b.addEventListener('click',function(){setTopic(b.textContent)})});
+document.addEventListener('click',function(e){
+  var c=e.target.closest('[data-copy]');if(c){copyText(c.dataset.copy,c.dataset.l);return}
+  var o=e.target.closest('[data-contact]');if(o){if(o.dataset.topic)setTopic(o.dataset.topic);if(specDlg.open)specDlg.close();if(!contactDlg.open)contactDlg.showModal();return}
+  var s=e.target.closest('[data-spec]');if(s){
+    if(!specDlg.open)specDlg.showModal();
+    $$('#speclist details').forEach(function(d){d.open=false});
+    if(s.dataset.spec!==''){var d=document.getElementById('sp'+s.dataset.spec);if(d){d.open=true;d.scrollIntoView({block:'center'})}}
+  }
+});
+function buildMessage(){var n=$('#nm').value.trim(),m=$('#ms').value.trim();return{sub:'['+topicChoice+'] Inquiry'+(n?' from '+n:''),body:'Hello,\n\nTopic: '+topicChoice+'\n\n'+(m||'(Write your message here)')+'\n\nBest regards,\n'+n}}
+$('#send').addEventListener('click',function(){var b=buildMessage();location.href='mailto:office.evolysium@gmail.com?subject='+encodeURIComponent(b.sub)+'&body='+encodeURIComponent(b.body)});
+$('#cpm').addEventListener('click',function(){var b=buildMessage();copyText('To: office.evolysium@gmail.com\nSubject: '+b.sub+'\n\n'+b.body,'Message')});
+
+/* wings */
+var platesList=[];
+function productButtons(p,i){
+  var main=p.ask?'<button class="pill sm pri" data-contact data-topic="AutoReview">Ask about AutoReview</button>':'<a class="pill sm pri" href="'+p.l[0][1]+'" target="_blank" rel="noopener">'+(p.c==='free'?'Get it free':'Buy')+'</a>';
+  return '<button class="pill sm" data-spec="'+i+'">What\'s inside</button>'+main;
+}
+$$('.wing').forEach(function(sec,wi){
+  var toolBox=sec.querySelector('.tools');
+  PRODUCTS.forEach(function(p,i){
+    if(p.w!==wi)return;
+    var a=document.createElement('article');a.className='glass tool tilt';
+    a.innerHTML='<div style="flex:1 1 260px"><h3>'+p.n+'</h3><p>'+p.d+'</p></div><div class="row"><span class="price'+(p.c?' '+p.c:'')+'">'+p.pr+'</span>'+productButtons(p,i)+'</div>';
+    toolBox.appendChild(a);
+  });
+  var tabBox=sec.querySelector('.tabs'),capEl=sec.querySelector('.cap'),plateEl=sec.querySelector('.plate');
+  var plate={el:plateEl,cv:plateEl.querySelector('canvas'),k:+plateEl.dataset.k,m:0,s:0,vis:false};
+  platesList.push(plate);
+  WING_TABS[wi].forEach(function(t,mi){
+    var b=document.createElement('button');b.textContent=t[0];b.setAttribute('aria-pressed',mi===0);
+    b.addEventListener('click',function(){plate.m=mi;capEl.textContent=t[1];Array.prototype.forEach.call(tabBox.children,function(o,j){o.setAttribute('aria-pressed',j===mi)});kick()});
+    tabBox.appendChild(b);
+  });
+  capEl.textContent=WING_TABS[wi][0][1];
+});
+
+/* catalog */
+var catFilter='All',catBox=$('#cat');
+function renderCatalog(){
+  catBox.innerHTML='';
+  PRODUCTS.forEach(function(p,i){
+    var show=catFilter==='All'||(catFilter==='Free'?p.c==='free':p.s===catFilter);
+    if(!show)return;
+    var a=document.createElement('article');a.className='glass prod tilt';
+    a.innerHTML='<div class="top"><div><span class="tag">'+p.s+'</span><h3>'+p.n+'</h3></div><span class="price'+(p.c?' '+p.c:'')+'">'+p.pr+'</span></div><p>'+p.d+'</p><div class="row">'+productButtons(p,i)+'</div>';
+    catBox.appendChild(a);bindCardFx(a);
+  });
+}
+$$('.filters button').forEach(function(b){b.addEventListener('click',function(){catFilter=b.dataset.f;$$('.filters button').forEach(function(o){o.setAttribute('aria-pressed',o===b)});renderCatalog()})});
+
+/* simulator */
+var qIn=$('#q'),xIn=$('#x');
+function runSim(){
+  var Q=+qIn.value,X=+xIn.value,cost=Q*.6*(1+X/100),profit=Q-cost,m=profit/Q*100,lost=Q*.6*X/100;
+  $('#qv').textContent=eur(Q);$('#xv').textContent=X+'%';
+  $('#m').textContent=m.toFixed(1)+'%';$('#p').textContent=(profit<0?'-':'')+eur(Math.abs(profit));
+  var col=m<10?'var(--bad)':m<25?'var(--warn)':'var(--tx)';$('#m').style.color=col;$('#p').style.color=col;
+  var b=$('#mb');b.style.width=Math.max(0,Math.min(100,m/40*100))+'%';b.style.background=m<10?'var(--bad)':m<25?'var(--warn)':'';
+  $('#leak').textContent=X===0?'No extra hours, no leak.':'Margin drops '+(40-m).toFixed(1)+' points. That is '+eur(lost)+' of work you did not bill.';
+  [qIn,xIn].forEach(function(r){r.style.setProperty('--p',((r.value-r.min)/(r.max-r.min)*100)+'%')});
+}
+[qIn,xIn].forEach(function(r){r.addEventListener('input',runSim)});runSim();
+
+/* procedural scenes: 0 threshold, 1 building, 2 hospitality, 3 devices, 4 reviews */
+var ACCENT='217,249,59';
+function drawScene(c,w,h,k,t,a,s,m){
+  if(a<.01)return;
+  var e=s>=1?1:1+2.2*Math.pow(s-1,3)+1.2*Math.pow(s-1,2);
+  var dr=function(i){return -(1-e)*(40+i*18)};
+  var L=function(al,lw){c.strokeStyle='rgba('+ACCENT+','+(al*a)+')';c.lineWidth=lw||1};
+  var rr=function(X,Y,W,H,R){c.beginPath();if(c.roundRect){c.roundRect(X,Y,W,H,R)}else{c.rect(X,Y,W,H)}c.stroke()};
+  var star=function(X,Y,R){c.beginPath();for(var i=0;i<10;i++){var an=-Math.PI/2+i*Math.PI/5,rad=i%2?R*.45:R;c.lineTo(X+Math.cos(an)*rad,Y+Math.sin(an)*rad)}c.closePath();c.stroke()};
+  var i,j;
+  c.save();
+  if(k===0){
+    for(i=0;i<10;i++){var f=1-i/10,ww=w*.9*f,hh=h*.9*f;L(.08+.3*(1-f));c.strokeRect(w/2-ww/2+Math.sin(t*.4+i)*4,h/2-hh/2+dr(i)*.4,ww,hh)}
+    L(.12);c.beginPath();[[0,0],[w,0],[0,h],[w,h]].forEach(function(p){c.moveTo(p[0],p[1]);c.lineTo(w/2+(p[0]?w*.04:-w*.04),h/2+(p[1]?h*.04:-h*.04))});c.stroke();
+  }else if(k===1){
+    var n=7,bw=Math.min(w*.4,280),fh=Math.min(h*.085,64),bx=w/2-bw/2,by=h*.86;
+    L(.35);c.beginPath();c.moveTo(w*.06,by);c.lineTo(w*.94,by);c.stroke();
+    for(i=0;i<n;i++){
+      var y=by-(i+1)*fh+dr(i);L(.5);c.strokeRect(bx,y,bw,fh);
+      for(j=0;j<4;j++){var X=bx+bw*(.09+j*.22);L(.3);c.strokeRect(X,y+fh*.25,bw*.14,fh*.5);if(m===2&&(i+j+Math.floor(t))%3){c.fillStyle='rgba('+ACCENT+','+(.22*a)+')';c.fillRect(X,y+fh*.25,bw*.14,fh*.5)}}
+      L(.15);c.beginPath();c.moveTo(bx-16,y+fh);c.lineTo(bx,y);c.stroke();
+    }
+    if(m===0){var sy=by-((t*.18)%1)*n*fh,g=c.createLinearGradient(0,sy-20,0,sy+2);g.addColorStop(0,'rgba('+ACCENT+',0)');g.addColorStop(1,'rgba('+ACCENT+','+(.35*a)+')');c.fillStyle=g;c.fillRect(bx-20,sy-20,bw+40,22)}
+    [[.2,2],[.7,4],[.45,1],[.85,5],[.3,6]].forEach(function(p,q){var px=bx+bw*p[0],py=by-(p[1]+.5)*fh+dr(p[1]),r=3+(m===1?2.5+Math.sin(t*3+q)*1.5:0);c.fillStyle='rgba('+ACCENT+','+((m===1?.9:.35)*a)+')';c.beginPath();c.arc(px,py,r,0,7);c.fill();if(m===1){L(.4);c.beginPath();c.arc(px,py,r+6+Math.sin(t*2+q)*2,0,7);c.stroke()}});
+    var cx=bx+bw+40,top=by-n*fh-50+dr(8);L(.35);c.beginPath();c.moveTo(cx,by);c.lineTo(cx,top);c.lineTo(cx-bw*.5,top);c.moveTo(cx-bw*.35,top);c.lineTo(cx-bw*.35,top+30+Math.sin(t)*10);c.stroke();
+  }else if(k===2){
+    var r2=Math.min(w,h)*.07;
+    for(i=0;i<3;i++){
+      var tx=w*(.2+i*.3),ty=h*.72+dr(i+1)*.6,ly=h*.14+dr(i)*.5;
+      L(.5);c.beginPath();c.arc(tx,ty,r2,0,7);c.stroke();
+      for(j=0;j<4;j++){var an=j*Math.PI/2+Math.PI/4;L(.3);c.beginPath();c.arc(tx+Math.cos(an)*r2*1.65,ty+Math.sin(an)*r2*1.65,r2*.24,0,7);c.stroke()}
+      L(.3);c.beginPath();c.moveTo(tx,0);c.lineTo(tx,ly);c.stroke();L(.55);c.beginPath();c.arc(tx,ly+12,14,Math.PI,0);c.closePath();c.stroke();
+      var g2=c.createLinearGradient(0,ly,0,ty);g2.addColorStop(0,'rgba('+ACCENT+','+((m===0?.2:.08)*a)+')');g2.addColorStop(1,'rgba('+ACCENT+',0)');c.fillStyle=g2;c.beginPath();c.moveTo(tx-14,ly+12);c.lineTo(tx+14,ly+12);c.lineTo(tx+r2*2.4,ty);c.lineTo(tx-r2*2.4,ty);c.fill();
+      if(m===3){L(.8);star(tx,ty-r2*2.3+Math.sin(t*2+i)*4,10)}
+    }
+    if(m===1){L(.35);for(i=0;i<5;i++){c.beginPath();c.moveTo(w*.42,h*.4+i*14);c.lineTo(w*.42+w*(.1+(i%2)*.06),h*.4+i*14);c.stroke()}}
+    if(m===2){for(i=0;i<7;i++){L(.5);c.beginPath();c.arc(w*(.1+i*.13),h*.5+Math.sin(t*1.5+i)*9+dr(i)*.3,5,0,7);c.stroke()}}
+  }else if(k===3){
+    var fl=function(q){return Math.sin(t*.8+q)*5+dr(q)},em=function(q){return m===q?1:.45},lw=function(q){return m===q?2:1};
+    var lwd=w*.5,lh=Math.min(lwd*.6,h*.45),LX=w*.08,LY=h*.28+fl(0);
+    L(.6*em(0),lw(0));rr(LX,LY,lwd,lh,6);c.beginPath();c.moveTo(LX-12,LY+lh+8);c.lineTo(LX+lwd+12,LY+lh+8);c.stroke();
+    L(.25*em(0));for(i=0;i<4;i++){c.beginPath();c.moveTo(LX+16,LY+22+i*16);c.lineTo(LX+16+lwd*(.7-i*.12),LY+22+i*16);c.stroke()}
+    var tw=w*.2,th=tw*1.35,TX=w*.6,TY=h*.36+fl(1);L(.6*em(1),lw(1));rr(TX,TY,tw,th,10);
+    L(.25*em(1));for(i=0;i<3;i++){c.beginPath();c.moveTo(TX+10,TY+20+i*14);c.lineTo(TX+tw-10-i*8,TY+20+i*14);c.stroke()}
+    var pw=w*.1,ph=pw*2,PX=w*.84,PY=h*.46+fl(2);L(.6*em(2),lw(2));rr(PX,PY,pw,ph,10);
+    L(.25*em(2));for(i=0;i<3;i++){c.beginPath();c.moveTo(PX+8,PY+18+i*12);c.lineTo(PX+pw-8,PY+18+i*12);c.stroke()}
+  }else{
+    var cw=Math.min(w*.5,330),ch=Math.min(h*.22,92);
+    for(i=0;i<3;i++){
+      var RX=w/2-cw/2+(i-1)*14,RY=h*.16+i*(ch+16)+dr(i);
+      L(.5-i*.1);rr(RX,RY,cw,ch,10);
+      L(.75-i*.1);for(j=0;j<5;j++)star(RX+18+j*20,RY+20,8);
+      L(.25);c.beginPath();c.moveTo(RX+14,RY+ch*.55);c.lineTo(RX+cw-20,RY+ch*.55);c.moveTo(RX+14,RY+ch*.78);c.lineTo(RX+cw*.6,RY+ch*.78);c.stroke();
+      c.fillStyle='rgba('+ACCENT+','+(.8*a)+')';c.font='11px JetBrains Mono, monospace';c.fillText(m===1?'TripAdvisor':'Google',RX+cw-(m===1?92:62),RY+24);
+    }
+  }
+  c.restore();
+}
+
+/* canvas loop */
+var bgCv=$('#bg'),bgCtx=bgCv.getContext('2d'),bgWeights=[1,0,0,0],bgTarget=0,loopBusy=false,loopLast=0;
+var reelCv=$('#reelcv'),reelCtx=reelCv.getContext('2d');
+var reelIdx=0,reelPlaying=!reduceMotion,reelAcc=0,reelSeen=false,reelCam={z:1,x:0,y:0},reelW=[0,0,0,0,0];
+function fitCanvas(cv){var r=cv.getBoundingClientRect(),d=Math.min(window.devicePixelRatio||1,2);cv.width=Math.max(1,Math.round(r.width*d));cv.height=Math.max(1,Math.round(r.height*d));cv._d=d;cv._w=r.width;cv._h=r.height}
+function refitAll(){fitCanvas(bgCv);fitCanvas(reelCv);platesList.forEach(function(p){fitCanvas(p.cv)});kick()}
+function frame(ts){
+  loopBusy=false;
+  var t=reduceMotion?0:ts/1000,dt=Math.min(.1,loopLast?(ts-loopLast)/1000:0);loopLast=ts;
+  var ez=reduceMotion?1:.05,go=false,i;
+  for(i=0;i<bgWeights.length;i++){bgWeights[i]+=((bgTarget===i?1:0)-bgWeights[i])*ez;if(Math.abs((bgTarget===i?1:0)-bgWeights[i])>.003)go=true}
+  bgCtx.setTransform(bgCv._d,0,0,bgCv._d,0,0);bgCtx.clearRect(0,0,bgCv._w,bgCv._h);
+  for(i=0;i<bgWeights.length;i++)drawScene(bgCtx,bgCv._w,bgCv._h,i,t,bgWeights[i]*.5,bgWeights[i],0);
+  platesList.forEach(function(p){
+    var tg=p.vis?1:0;p.s+=(tg-p.s)*(reduceMotion?1:.045);
+    if(Math.abs(tg-p.s)>.002)go=true;else p.s=tg;
+    p.el.style.setProperty('--s',Math.min(1,p.s));
+    if(p.s>.01||p.vis){var c=p.cv.getContext('2d');c.setTransform(p.cv._d,0,0,p.cv._d,0,0);c.clearRect(0,0,p.cv._w,p.cv._h);drawScene(c,p.cv._w,p.cv._h,p.k,t,Math.min(1,p.s*1.2),p.s,p.m)}
+  });
+  /* walk-in reel */
+  var rf=REEL_FRAMES[reelIdx],ce=reduceMotion?1:.06;
+  reelCam.z+=(rf.z-reelCam.z)*ce;reelCam.x+=(rf.x-reelCam.x)*ce;reelCam.y+=(rf.y-reelCam.y)*ce;
+  for(i=1;i<=4;i++){var rt=rf.k===i?1:0;reelW[i]+=(rt-reelW[i])*(reduceMotion?1:.07);if(Math.abs(rt-reelW[i])>.003)go=true}
+  if(Math.abs(rf.z-reelCam.z)>.004||Math.abs(rf.x-reelCam.x)>.002||Math.abs(rf.y-reelCam.y)>.002)go=true;
+  if(reelSeen){
+    if(reelPlaying&&!reduceMotion){reelAcc+=dt;if(reelAcc>3.6)setReelFrame(reelIdx+1);go=true}
+    var rc=reelCtx,rw=reelCv._w,rh=reelCv._h;
+    rc.setTransform(reelCv._d,0,0,reelCv._d,0,0);rc.clearRect(0,0,rw,rh);
+    rc.save();rc.translate(rw/2,rh/2);rc.scale(reelCam.z,reelCam.z);rc.translate(-rw/2-reelCam.x*rw,-rh/2-reelCam.y*rh);
+    for(i=1;i<=4;i++)drawScene(rc,rw,rh,i,t,reelW[i],reelW[i],rf.m);
+    rc.restore();
+  }
+  if(go)kick();
+}
+function kick(){if(!loopBusy){loopBusy=true;requestAnimationFrame(frame)}}
+window.addEventListener('resize',refitAll);
+
+/* walk-in controls */
+var reelCapEl=$('#reelcap'),reelTagEl=$('#reeltag'),scrubEl=$('#rscrub'),playBtn=$('#rplay'),chapBox=$('.chap');
+scrubEl.max=REEL_FRAMES.length-1;
+REEL_CHAPTERS.forEach(function(name,ci){
+  var b=document.createElement('button');b.textContent=name;b.setAttribute('aria-pressed',ci===0);
+  b.addEventListener('click',function(){var first=REEL_FRAMES.findIndex(function(f){return f.ch===ci});setReelFrame(first)});
+  chapBox.appendChild(b);
+});
+function setReelFrame(n){
+  reelIdx=(n+REEL_FRAMES.length)%REEL_FRAMES.length;reelAcc=0;
+  var f=REEL_FRAMES[reelIdx];
+  reelTagEl.textContent=f.tag;reelCapEl.textContent=f.cap;
+  reelCapEl.classList.remove('in');void reelCapEl.offsetWidth;reelCapEl.classList.add('in');
+  scrubEl.value=reelIdx;
+  Array.prototype.forEach.call(chapBox.children,function(b,ci){b.setAttribute('aria-pressed',ci===f.ch)});
+  kick();
+}
+function syncPlayBtn(){playBtn.textContent=reelPlaying?'❚❚ Pause':'▶ Play'}
+playBtn.addEventListener('click',function(){reelPlaying=!reelPlaying;reelAcc=0;syncPlayBtn();kick()});
+$('#rprev').addEventListener('click',function(){setReelFrame(reelIdx-1)});
+$('#rnext').addEventListener('click',function(){setReelFrame(reelIdx+1)});
+scrubEl.addEventListener('input',function(){setReelFrame(+scrubEl.value)});
+syncPlayBtn();setReelFrame(0);
+
+/* rooms: observers, rail, label, mark flash */
+var RAIL_IDS=['entry','reel','wing-a','wing-b','wing-c','catalog'],RAIL_NAMES=['Entry','Walk-in','Wing A','Wing B','Wing C','Catalog'];
+$('#rail').innerHTML=RAIL_IDS.map(function(id,i){return '<button data-t="'+id+'" aria-label="'+RAIL_NAMES[i]+'"><span>'+RAIL_NAMES[i]+'</span><i></i></button>'}).join('');
+$$('#rail button').forEach(function(b){b.addEventListener('click',function(){document.getElementById(b.dataset.t).scrollIntoView({behavior:reduceMotion?'auto':'smooth'})})});
+var currentRoom='';
+var plateObserver=new IntersectionObserver(function(es){es.forEach(function(e){
+  platesList.forEach(function(p){if(e.target.contains(p.el))p.vis=e.isIntersecting});kick();
+})},{threshold:.2});
+$$('.wing').forEach(function(s){plateObserver.observe(s)});
+var reelObserver=new IntersectionObserver(function(es){es.forEach(function(e){reelSeen=e.isIntersecting;kick()})},{threshold:.2});
+reelObserver.observe($('#reel'));
+var roomObserver=new IntersectionObserver(function(es){es.forEach(function(e){
+  if(!e.isIntersecting)return;
+  bgTarget=+e.target.dataset.scene;$('#where').textContent=e.target.dataset.label;
+  $$('#rail button').forEach(function(b){b.setAttribute('aria-current',b.dataset.t===e.target.id)});
+  if(currentRoom!==e.target.id){currentRoom=e.target.id;$$('.mk').forEach(function(m){m.classList.remove('flash');void m.offsetWidth;m.classList.add('flash')})}
+  kick();
+})},{rootMargin:'-45% 0px -50% 0px'});
+$$('[data-scene]').forEach(function(s){roomObserver.observe(s)});
+
+/* dissolving mark, progress, light pools */
+var markEls=$$('.mk'),progEl=$('#prog');
+function onScrollUpdate(){
+  var y=window.scrollY,h=document.documentElement;
+  progEl.style.setProperty('--pg',y/Math.max(1,h.scrollHeight-window.innerHeight));
+  document.body.style.setProperty('--py',(y/h.scrollHeight*40)+'%');
+  var mp=50+38*Math.sin(y/420),o=.66+.34*Math.cos(y/650),b=2.2*Math.pow(Math.max(0,Math.sin(y/260)),6);
+  markEls.forEach(function(m){m.style.setProperty('--mp',mp+'%');if(!m.classList.contains('big'))m.style.setProperty('--o',o.toFixed(2));m.style.setProperty('--b',b.toFixed(1)+'px')});
+}
+window.addEventListener('scroll',onScrollUpdate,{passive:true});onScrollUpdate();
+
+/* spotlight, tilt, cursor glow */
+function bindCardFx(c){
+  c.addEventListener('pointermove',function(e){
+    var r=c.getBoundingClientRect(),px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;
+    c.style.setProperty('--mx',(px*100)+'%');c.style.setProperty('--my',(py*100)+'%');
+    if(!reduceMotion&&e.pointerType==='mouse'&&c.classList.contains('tilt'))c.style.transform='perspective(900px) rotateX('+((.5-py)*4)+'deg) rotateY('+((px-.5)*5)+'deg)';
+  });
+  c.addEventListener('pointerleave',function(){c.style.transform=''});
+}
+$$('.glass').forEach(bindCardFx);
+renderCatalog();
+var glowEl=$('#glow');
+window.addEventListener('pointermove',function(e){if(e.pointerType==='mouse')glowEl.style.transform='translate('+e.clientX+'px,'+e.clientY+'px)'},{passive:true});
+$('#topbtn').addEventListener('click',function(){window.scrollTo({top:0,behavior:reduceMotion?'auto':'smooth'})});
+refitAll();
+})();
+</script>
+</body>
+</html>
